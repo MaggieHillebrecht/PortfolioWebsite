@@ -49,8 +49,8 @@ function getMDXData(dir) {
   })
 }
 
-export function getFutureProjects() {
-  return getMDXData(path.join(process.cwd(), 'app', 'FutureProjects', 'posts'))
+export function getHonorableMentions() {
+  return getMDXData(path.join(process.cwd(), 'app', 'HonorableMentions', 'posts'))
 }
 
 export function formatDate(date: string, includeRelative = false) {

@@ -1,10 +1,10 @@
 import { notFound } from 'next/navigation';
 import { CustomMDX } from 'app/components/mdx';
-import { formatDate, getFutureProjects } from 'app/FutureProjects/utils';
+import { formatDate, getHonorableMentions } from 'app/HonorableMentions/utils';
 import { baseUrl } from 'app/sitemap';
 
 export async function generateStaticParams() {
-  let posts = getFutureProjects();
+  let posts = getHonorableMentions();
 
   return posts.map((post) => ({
     params: {
@@ -14,7 +14,7 @@ export async function generateStaticParams() {
 }
 
 export function generateMetadata({ params }) {
-  let post = getFutureProjects().find((post) => post.slug === params.slug);
+  let post = getHonorableMentions().find((post) => post.slug === params.slug);
   if (!post) {
     return;
   }
@@ -37,7 +37,7 @@ export function generateMetadata({ params }) {
         description,
         type: 'article',
         publishedTime,
-        url: `${baseUrl}/FutureProjects/${post.slug}`,
+        url: `${baseUrl}/HonorableMentions/${post.slug}`,
         images: [
           {
             url: ogImage,
@@ -52,8 +52,8 @@ export function generateMetadata({ params }) {
       },
     }
   }
-  export default function FutureProjects({ params }) {
-    let post = getFutureProjects().find((post) => post.slug === params.slug);
+  export default function HonorableMentions({ params }) {
+    let post = getHonorableMentions().find((post) => post.slug === params.slug);
   
     if (!post) {
       notFound(); 
@@ -75,7 +75,7 @@ export function generateMetadata({ params }) {
               image: post.metadata.image
                 ? `${baseUrl}${post.metadata.image}`
                 : `${baseUrl}/og?title=${encodeURIComponent(post.metadata.title)}`,
-              url: `${baseUrl}/FutureProjects/${post.slug}`,
+              url: `${baseUrl}/HonorableMentions/${post.slug}`,
               author: {
                 '@type': 'Person',
                 name: 'Future Projects',

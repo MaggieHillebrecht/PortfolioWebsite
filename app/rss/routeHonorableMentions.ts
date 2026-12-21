@@ -1,8 +1,8 @@
 import { baseUrl } from 'app/sitemap'
-import { getFutureProjects } from 'app/FutureProjects/utils'
+import { getHonorableMentions } from 'app/HonorableMentions/utils'
 
 export async function GET() {
-  let allBlogs = await getFutureProjects()
+  let allBlogs = await getHonorableMentions()
 
   const itemsXml = allBlogs
     .sort((a, b) => {

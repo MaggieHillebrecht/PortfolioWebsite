@@ -10,8 +10,8 @@ const navItems = {
   '/CodingPortfolio': {
     name: 'coding portfolio',
   },
-  '/FutureProjects': {
-    name: 'future projects',
+  '/HonorableMentions': {
+    name: 'honorable mentions',
   },
 }
 
