@@ -46,7 +46,7 @@ export default function Footer() {
             className="flex items-center transition-all hover:text-neutral-800 dark:hover:text-neutral-100"
             rel="noopener noreferrer"
             target="_blank"
-            href="https://www.linkedin.com/in/margaret-hillebrecht-2575951b4/"
+            href="https://www.linkedin.com/in/maggie-hillebrecht-2575951b4/"
           >
             <ArrowIcon />
             <p className="ml-2 h-7">LinkedIn</p>
@@ -54,7 +54,7 @@ export default function Footer() {
         </li>
       </ul>
       <p className="mt-8 text-gray-400 dark:text-gray-400">
-        Hillebrecht@chapman.edu
+        maggiehill234@gmail.com
       </p>
     </footer>
   );

@@ -17,9 +17,11 @@ export default function Page() {
       </h1>
       <p className="mb-4">
         Hi! My name is Margaret but you can call me Maggie. 
-        I am currently a junior at Chapman University, majoring in Computer Science and minoring 
+        I am an Associate Software Engineer at Raven Software! I work on the UI Engineering team for Call of Duty: Warzone
+        <br /> <br />
+        I graduated in 2026 with a B.S. in Computer Science and minoring 
         in Game Development Programming. I am a first generation University student and transferred 
-        from Santiago Canyon College. I am constantly working on projects so feel free to contact me and ask what I might be working on!
+        from Santiago Canyon College. 
         <br /> <br />
         I grew up playing video games with my cousins when I was 6 
         and have been passionate about the gaming world ever since. Some of my other 

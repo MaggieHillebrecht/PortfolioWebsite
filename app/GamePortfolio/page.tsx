@@ -1,15 +1,15 @@
 import { BlogPosts } from 'app/components/posts'
 
 export const metadata = {
-  title: 'Portfolio',
-  description: 'View my Game Portfolio',
+  title: 'UI Engineering',
+  description: 'View all my UI engineering projects in Game Dev',
 }
 
 export default function Page() {
   return (
     <section>
-      <h1 className="font-semibold text-2xl mb-8 tracking-tighter">Welcome to my portfolio!</h1>
-      <p>Here you will find games that I have worked on whether it is programming, UI, QA, or production:</p>
+      <h1 className="font-semibold text-2xl mb-8 tracking-tighter">Welcome to my UI Engineering portfolio!</h1>
+      <p>Here you will find games that showcase my UI Engineering skills and my growth within the role:</p>
       <div style={{ marginTop: '1rem' }}>
       <BlogPosts />
       </div>
