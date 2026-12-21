@@ -7,9 +7,6 @@ const navItems = {
   '/GamePortfolio': {
     name: 'game portfolio',
   },
-  '/CodingPortfolio': {
-    name: 'coding portfolio',
-  },
   '/HonorableMentions': {
     name: 'honorable mentions',
   },
