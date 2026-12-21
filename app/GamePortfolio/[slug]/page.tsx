@@ -4,34 +4,26 @@ import { formatDate, getBlogPosts } from 'app/GamePortfolio/utils'
 import { baseUrl } from 'app/sitemap'
 
 export async function generateStaticParams() {
-  const posts = getBlogPosts()
+  let posts = getBlogPosts()
 
   return posts.map((post) => ({
     slug: post.slug,
   }))
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
-  const { slug } = await params
-
-  const post = getBlogPosts().find((post) => post.slug === slug)
-
+export function generateMetadata({ params }) {
+  let post = getBlogPosts().find((post) => post.slug === params.slug)
   if (!post) {
-    return {}
+    return
   }
 
-  const {
+  let {
     title,
     publishedAt: publishedTime,
     summary: description,
     image,
   } = post.metadata
-
-  const ogImage = image
+  let ogImage = image
     ? image
     : `${baseUrl}/og?title=${encodeURIComponent(title)}`
 
@@ -41,13 +33,17 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      type: 'article' as const,
+      type: 'article',
       publishedTime,
-      url: `${baseUrl}/GamePortfolio/${slug}`,
-      images: [{ url: ogImage }],
+      url: `${baseUrl}/GamePortfolio/${post.slug}`,
+      images: [
+        {
+          url: ogImage,
+        },
+      ],
     },
     twitter: {
-      card: 'summary_large_image' as const,
+      card: 'summary_large_image',
       title,
       description,
       images: [ogImage],
@@ -55,14 +51,8 @@ export async function generateMetadata({
   }
 }
 
-export default async function Blog({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
-  const { slug } = await params
-
-  const post = getBlogPosts().find((post) => post.slug === slug)
+export default function Blog({ params }) {
+  let post = getBlogPosts().find((post) => post.slug === params.slug)
 
   if (!post) {
     notFound()
@@ -82,9 +72,9 @@ export default async function Blog({
             dateModified: post.metadata.publishedAt,
             description: post.metadata.summary,
             image: post.metadata.image
-              ? post.metadata.image
+              ? `${baseUrl}${post.metadata.image}`
               : `/og?title=${encodeURIComponent(post.metadata.title)}`,
-            url: `${baseUrl}/GamePortfolio/${post.slug}`,
+            url: `${baseUrl}/blog/${post.slug}`,
             author: {
               '@type': 'Person',
               name: 'My Portfolio',
@@ -92,7 +82,7 @@ export default async function Blog({
           }),
         }}
       />
-
+      {/* Adding the image next to the title within the post */}
       <div className="title-container flex items-center">
         {post.metadata.image && (
           <img
@@ -101,21 +91,21 @@ export default async function Blog({
             className="title-image w-48 h-32 object-cover mr-4"
           />
         )}
-
+        {/* Getting the title of the post */}
         <h1 className="title font-semibold text-2xl tracking-tighter">
           {post.metadata.title}
         </h1>
       </div>
-
+      {/* Getting the date of the post */}
       <div className="flex justify-between items-center mt-2 mb-8 text-sm">
         <p className="text-sm text-neutral-600 dark:text-neutral-400">
           {formatDate(post.metadata.publishedAt)}
         </p>
       </div>
-
+      {/* Getting the content of the post */}
       <article className="prose">
         <CustomMDX source={post.content} />
       </article>
     </section>
-  )
+  );
 }
