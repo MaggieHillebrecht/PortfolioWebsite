@@ -45,7 +45,17 @@ function CustomLink(props) {
 }
 
 function RoundedImage(props) {
-  return <Image alt={props.alt} className="rounded-lg" {...props} />
+  return (
+  <Image 
+    alt={props.alt} 
+    className={`rounded-lg ${props.className || ''}`}
+    style={{
+      width: '100%', // Make the image take the full width of its container
+      height: 'auto', // Maintain aspect ratio
+      ...props.style, // Allow additional inline styles to be passed
+    }} 
+    {...props} />
+  )
 }
 
 function Code({ children, ...props }) {
