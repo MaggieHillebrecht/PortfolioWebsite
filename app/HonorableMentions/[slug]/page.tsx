@@ -3,6 +3,12 @@ import { CustomMDX } from 'app/components/mdx';
 import { formatDate, getHonorableMentions } from 'app/HonorableMentions/utils';
 import { baseUrl } from 'app/sitemap';
 
+type Props = {
+  params: Promise<{
+    slug: string
+  }>
+}
+
 export async function generateStaticParams() {
   let posts = getHonorableMentions();
 
@@ -13,8 +19,10 @@ export async function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }) {
-  let post = getHonorableMentions().find((post) => post.slug === params.slug);
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params
+
+  const post = getHonorableMentions().find((post) => post.slug === slug)
   if (!post) {
     return;
   }
@@ -52,8 +60,10 @@ export function generateMetadata({ params }) {
       },
     }
   }
-  export default function HonorableMentions({ params }) {
-    let post = getHonorableMentions().find((post) => post.slug === params.slug);
+  export default async function HonorableMentions({ params }: Props) {
+    const { slug } = await params
+    
+    const post = getHonorableMentions().find((post) => post.slug === slug);
   
     if (!post) {
       notFound(); 
