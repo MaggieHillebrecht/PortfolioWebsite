@@ -99,7 +99,7 @@ export default async function Blog({ params }: Props) {
           <img
             src={post.metadata.image}
             alt="Image"
-            className="title-image w-66 h-24 object-contain mr-4"
+            className="title-image w-full max-w-2xl h-auto object-contain mr-4"
           />
         )}
         {/* Getting the title of the post */}
