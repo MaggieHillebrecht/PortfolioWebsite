@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params
 
   const post = getBlogPosts().find((post) => post.slug === slug)
-  
+
   if (!post) {
     return
   }
@@ -99,7 +99,7 @@ export default async function Blog({ params }: Props) {
           <img
             src={post.metadata.image}
             alt="Image"
-            className="title-image w-48 h-32 object-cover mr-4"
+            className="title-image w-96 h-64 object-cover mr-4"
           />
         )}
         {/* Getting the title of the post */}
