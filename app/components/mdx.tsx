@@ -50,10 +50,11 @@ function RoundedImage(props) {
     alt={props.alt} 
     className={`rounded-lg ${props.className || ''}`}
     style={{
-      width: '100%', // Make the image take the full width of its container
-      height: 'auto', // Maintain aspect ratio
+      objectFit: 'cover', // Ensures the image covers the container
       ...props.style, // Allow additional inline styles to be passed
-    }} 
+    }}
+    width={props.width || 1200} // Default width for large images
+    height={props.height || 600} // Default height for large images
     {...props} />
   )
 }
